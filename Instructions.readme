@@ -1,0 +1,31 @@
+C4MeshISR v2 - Common Operating Picture over IGC
+-------------------------------------------------
+SETUP
+ 1. Load this script in a programmable block (PB) and run it once.
+    It writes its settings into the PB's Custom Data. Edit them there.
+ 2. Set the PB to "Share with: Faction". Every grid in the mesh needs this,
+    and all grids must be in the same faction (game rule for IGC).
+ 3. Antennas carry the traffic. Link stations and ships with LASER antennas;
+    keep radio for a small bubble around a station. EMCON switches radio and
+    beacons off by default (Radio=DARK), so radio-only grids drop off the mesh.
+
+SCREENS
+ Put a tag in a screen's NAME, or as a section in its CUSTOM DATA:
+   [C4-Main] dashboard   [C4-Alerts]   [C4-Logs]   [C4-Setup]
+   [C4-Threat] contacts from the whole mesh, GPS lines in its Custom Data
+   [C4-Nav] friendly grids, this grid first, GPS lines in its Custom Data
+ [C4-Setup] warnings go in its Custom Data, below the --- line.
+ The script then writes that screen's settings into its Custom Data, each
+ with short reminders: view, columns, font, theme, colors. Your edits are kept.
+ Full details: README.md in the project.
+ Cockpits: one section per screen, each with its own Surface=.
+
+BLOCKS (tag in the name)
+ [C4-Combat] AI Offensive block   [C4-Sensor] sensor
+ [C4-Hook] timer: triggered when EMCON starts (When=ACTIVE) or lifts (When=LIFTED)
+
+COMMANDS (PB argument)
+ EMCON ON|OFF|AUTO   PURGE (remove LOST grids)   RELOAD
+ RESET SCREENS|PB|ALL  back to defaults (run twice to confirm).
+ RESET IDS  restart the T1/F1 GPS ID numbers (run twice to confirm).
+   Keeps callsign, role, trunks, COMSEC, and where each screen sits.

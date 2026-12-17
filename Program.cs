@@ -36,6 +36,8 @@ namespace IngameScript
     {
         const string SCRIPT_NAME = "C4MeshISR";
         const string SCRIPT_VERSION = "2.1.0";
+        // Credit shown in the PB terminal; kept in the minified script. GPL-3.0: keep it in copies.
+        const string SCRIPT_CREDIT = "by LunixiaLIVE  github.com/LunixiaLIVE/C4MeshISR";
 
         // Seconds since 2020-01-01 UTC. Used for every timer and timestamp in the script.
         static readonly DateTime T0 = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc);
@@ -206,6 +208,7 @@ namespace IngameScript
 
             _status.Clear();
             _status.AppendLine($"{SCRIPT_NAME} v{SCRIPT_VERSION}  [{_spinner[_spinIndex++ % _spinner.Length]}] {_stepNames[_step]}");
+            _status.AppendLine(SCRIPT_CREDIT);
             _status.AppendLine($"{SelfName()}  {LocalTime():HH:mm:ss}");
             _status.AppendLine($"Nodes: {active} up / {stale} stale / {lost} lost");
             _status.AppendLine($"EMCON: {(_emconActive ? "ACTIVE" : "CLEAR")} [{_cfg.EmconMode}]  Purge: {_cfg.PurgeMode}");

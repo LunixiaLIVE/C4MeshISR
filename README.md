@@ -2,7 +2,7 @@
 
 A Space Engineers programmable block script that links your grids into a mesh over IGC (inter-grid communication) and shows a shared picture of all of them on LCDs. This shared picture is often called a Common Operating Picture. Each grid in the mesh sends its identity, position, power, supplies, hull condition, enemy contacts and alerts to every other grid. Every grid sees the same picture.
 
-Version 2.1.0
+Version 2.1.0 · by LunixiaLIVE · Licensed under [GPL-3.0](LICENSE)
 
 ---
 
@@ -892,3 +892,13 @@ Events are logged with time and grid name; the latest 50 are kept, newest first.
 | Script feels heavy, or a server admin complains | Check `RUN 1m` and `INSTR 1m` on the setup screen. The part in brackets is the cause: `RENDER` = fewer/smaller screens, `IGC` = lots of mesh traffic, `COMBAT` = many sensors or turrets. |
 | Setup screen: `… drawing uses n% of a tick` | That screen or dashboard is too big to draw safely in one go. Fewer columns or LCDs, or a smaller font. |
 | Dashboard rows or columns are missing | They didn't fit. Add screens at the next `Page`/`Index`, lower `FontSize`, hide top lines or the footer, or choose fewer columns. The setup screen says how many weren't shown. |
+
+---
+
+## License
+
+Copyright (C) 2026 LunixiaLIVE
+
+C4MeshISR is free software under the [GNU General Public License v3.0](LICENSE). You may use it, change it and share it. If you share a changed copy, it must stay under GPL-3.0, keep this credit, say what you changed, and come with its source.
+
+The credit line on the programmable block's screen (`by LunixiaLIVE  github.com/LunixiaLIVE/C4MeshISR`) is part of that notice. Keep it in copies you share.
